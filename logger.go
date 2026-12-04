@@ -66,14 +66,14 @@ func (l *Logger) Debug(msg string, args ...any) {
 	l.log(LevelDebug, msg, args...)
 }
 
-func (l *Logger) Info(lvl Level, msg string, args ...any) {
+func (l *Logger) Info(msg string, args ...any) {
 	l.log(LevelInfo, msg, args...)
 }
 
-func (l *Logger) Warn(lvl Level, msg string, args ...any) {
+func (l *Logger) Warn(msg string, args ...any) {
 	l.log(LevelWarn, msg, args...)
 }
 
-func (l *Logger) Error(lvl Level, msg string, args ...any) {
+func (l *Logger) Error(msg string, args ...any) {
 	l.log(LevelError, msg, args...)
 }
