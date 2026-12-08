@@ -3,6 +3,7 @@ package logger
 import (
 	"fmt"
 	"io"
+	"os"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -15,6 +16,7 @@ const (
 	LevelInfo  Level = 0
 	LevelWarn  Level = 4
 	LevelError Level = 8
+	LevelFatal Level = 16
 )
 
 func (l Level) LevelToString() string {
@@ -27,6 +29,8 @@ func (l Level) LevelToString() string {
 		return "[WARN]"
 	case LevelError:
 		return "[ERROR]"
+	case LevelFatal:
+		return "[FATAL]"
 	default:
 		return fmt.Sprintf("LEVEL %d", l)
 	}
@@ -38,7 +42,7 @@ type Logger struct {
 	level  atomic.Int32
 }
 
-func NewLogger(out io.Writer, lvl Level) *Logger {
+func NewLogger(out io.Writer, lvl int32) *Logger {
 	l := &Logger{output: out}
 	l.level.Store(int32(lvl))
 	return l
@@ -76,4 +80,9 @@ func (l *Logger) Warn(msg string, args ...any) {
 
 func (l *Logger) Error(msg string, args ...any) {
 	l.log(LevelError, msg, args...)
+}
+
+func (l *Logger) Fatal(msg string, args ...any) {
+	l.log(LevelFatal, msg, args...)
+	os.Exit(1)
 }
